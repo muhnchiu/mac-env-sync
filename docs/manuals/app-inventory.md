@@ -4,7 +4,7 @@
 > 分类：① 开发工具 ② 协作通信 ③ 网络安全 ④ 办公文档(含浏览器/媒体) ⑤ 效率系统 ⑥ 内网公司专用
 >
 > 基线：mini = 2026-08-27 实况；pro13 / pro14 = 2026-08-25 快照（待各机跑 `audit-manual-apps.sh` 核对修正）。
-> 图例：✓ = cask/mas 在装 · m = 手动装 · — = 未装。状态：在用 / 待退役 / 待清理 / 决策中 / 停更。
+> 图例：✓ = cask/mas 在装 · m = 手动装 · — = 未装 · ? = 未核对。状态：在用 / 待退役 / 待清理 / 决策中 / 停更。
 
 ## 使用规范
 
@@ -41,6 +41,9 @@
 | LM Studio | 手动 | — | — | — | m | | p14（machines.toml 提 mini 曾有，当前快照无） |
 | Ollama | 手动 | — | — | — | m | | p14 |
 | itermAI | 手动 | — | — | — | m | | p14 |
+| opencode | 手动（官方脚本） | `opencode`（brew formula，未入 Brewfile） | m | m | ? | 在用 | CLI 型。装法：`curl -fsSL https://opencode.ai/v2/install \| bash` → `~/.opencode/bin`（二进制取自 npm 源，直连可达），自更新 `opencode upgrade`；PATH 已在 chezmoi zprofile。⚠ 必须用 v2 脚本：`opencode.ai/install` 和 npm 包 `opencode-ai` 都是 1.x 线；勿进 npm-global。2026-11-26 mini 卸掉重复的 brew 2.4.0（被 `~/.opencode/bin` 的 2.4.1 遮住）；p13 的 brew 份待卸；p14 未核对 |
+| Grok Build (xAI CLI) | 手动（官方脚本） | 无 cask | m | ? | ? | 在用 | CLI 型，命令 `grok`。装法（需代理，x.ai 直连超时）：`curl -fsSL https://x.ai/cli/install.sh \| bash` → `~/.grok`，更新 `grok update`；PATH 与 zsh 补全已在 chezmoi。无 npm/brew 渠道，勿进 npm-global。2026-11-24 mini 装；p13/p14 未核对 |
+| Hermes Agent | core | 同名 | ✓ | — | — | 在用 | CLI 型，命令 `hermes`；Nous Research 的自学习 AI agent；brew formula 依赖较重（python@3.14 等，约 272MB）；2026-11-30 mini 装；p13/p14 bundle 时会装上 |
 | 微信开发者工具 | 手动 | `wechatwebdevtools` | m | m | m | 在用 | |
 | oss-browser (阿里云) | 手动 | `oss-browser` | m | m | m* | 在用 | p14 是 oss-browser2（新版名） |
 | cosbrowser (腾讯云) | 手动 | 无 cask | m | m | — | 保留 | |
